@@ -878,14 +878,16 @@ export const footerLinks = {
         "For fast support, email us at info@valuxpert.in. Our support team will get back to you as soon as possible.",
     },
     {
-      label: "Cookie Policy",
-      modalContent:
-        "ValuXpert uses secure cookies only to optimize application performance, improve user experience, and maintain essential functionality.",
+      label: "Privacy Policy",
+      href: "/privacy-policy",
     },
     {
       label: "Terms of Service",
-      modalContent:
-        "Our Service Level Agreement (SLA) is designed to deliver reliable performance with a 99.9% API uptime commitment.",
+      href: "/terms",
+    },
+    {
+      label: "Cookie Policy",
+      href: "/privacy-policy#cookies",
     },
   ],
 };

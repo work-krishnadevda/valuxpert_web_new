@@ -1,8 +1,9 @@
 import { Globe, Mail, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { footerLinks } from "@/data/content";
 import Logo from "@/components/common/Logo/Logo";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useContactModal } from "@/lib/ContactModalContext";
 
 export function Footer() {
@@ -78,12 +79,12 @@ export function Footer() {
             rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#privacy" className="hover:text-ink-light">
+            <FooterHref href="/privacy-policy" className="hover:text-ink-light">
               Privacy Policy
-            </a>
-            <a href="#sla" className="hover:text-ink-light">
-              SLA Terms
-            </a>
+            </FooterHref>
+            <FooterHref href="/terms" className="hover:text-ink-light">
+              Terms of Service
+            </FooterHref>
           </div>
         </div>
       </Container>
@@ -123,6 +124,38 @@ type FooterLink = {
   modalContent?: string;
 };
 
+function FooterHref({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  if (href.startsWith("/")) {
+    const path = href.split("#")[0];
+    const rel =
+      path === "/privacy-policy"
+        ? "privacy-policy"
+        : path === "/terms"
+          ? "terms-of-service"
+          : undefined;
+
+    return (
+      <Link to={href} rel={rel} className={className}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  );
+}
+
 function FooterColumn({
   title,
   links,
@@ -152,12 +185,12 @@ function FooterColumn({
                 {link.label}
               </button>
             ) : (
-              <a
-                href={link.href}
+              <FooterHref
+                href={link.href ?? "#"}
                 className="transition-colors hover:text-ink-light"
               >
                 {link.label}
-              </a>
+              </FooterHref>
             )}
           </li>
         ))}
